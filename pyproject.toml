@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "krkn-doc-sync"
+version = "0.1.0"
+description = "Automated documentation sync bot for krkn-chaos projects"
+requires-python = ">=3.10"
+
+[project.scripts]
+krkn-doc-sync = "krkn_doc_sync.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
