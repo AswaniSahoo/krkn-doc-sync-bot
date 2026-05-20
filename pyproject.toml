@@ -11,6 +11,9 @@ requires-python = ">=3.10"
 [project.scripts]
 krkn-doc-sync = "krkn_doc_sync.cli:main"
 
+[tool.setuptools.packages.find]
+include = ["krkn_doc_sync*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 

@@ -35,30 +35,17 @@ krkn-doc-sync \
   --output-dir ./generated-docs
 ```
 
-## Sample Output
+## Demo
 
-```
-krkn-doc-sync v0.1.0
-Checking 26 scenarios for documentation drift...
+### Drift Detection Output
 
-NEW SCENARIOS (no documentation exists)
-  [new_scenario] application-outages
-  [new_scenario] http-load
-  [new_scenario] node-interface-down
-  ...
+Full scan across all 26 upstream scenarios, comparing `krknctl-input.json` and `env.sh` parameters against existing website documentation:
 
-=== pod-scenarios ===
-krknctl tab: DRIFT DETECTED
-Parameter differences detected:
-  ~ MODIFIED: namespace
-    upstream: Targeted namespace in the cluster ( supports regex )
-    docs:     Targeted namespace in the cluster
-  ~ MODIFIED: exclude-label
-    upstream: Label for excluding one or more pods from chaos
-    docs:     Pods matching this label will be excluded...
+![Drift detection running against krkn-hub and krkn-chaos-website](docs/drift-output-compressed.gif)
 
-SUMMARY: 26 drifted, 0 in sync, 12 undocumented scenarios
-```
+**Result: 26 drifted, 0 in sync, 12 undocumented scenarios**
+
+![Drift detection summary](docs/drift-output.png)
 
 ## Architecture
 
@@ -88,6 +75,8 @@ python -m pytest tests/ -v
 ```
 
 22 tests covering change classification, parameter parsing, doc generation, and drift detection.
+
+![22 tests passing](docs/tests-passing.png)
 
 ## Related
 
